@@ -5,13 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080914">
   <meta name="description" content="Surja Datta — Electrical Engineer, electronics builder and technology enthusiast.">
-  <title>Surja Datta | Electrical Engineer & Creator</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Surja Datta | Electrical Engineer & Electronics Builder">
+  <meta property="og:description" content="A personal technology lab exploring electronics, circuit design, repair, automation and practical engineering.">
+  <meta property="og:url" content="https://surjadatta.github.io/portfolio/">
+  <meta property="og:image" content="https://surjadatta.github.io/portfolio/assets/profile.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://surjadatta.github.io/portfolio/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080914'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='sans-serif' font-size='27' font-weight='700' fill='%2358e1e8'%3ESD%3C/text%3E%3C/svg%3E">
+  <title>Surja Datta | Electrical Engineer & Electronics Builder</title>
   <style>
-    :root{--bg:#080914;--panel:#111426;--panel2:#171b30;--line:rgba(164,169,255,.16);--text:#f4f5ff;--muted:#a2a7bf;--purple:#9285ff;--cyan:#58e1e8;--pink:#ff6d9b;--mono:'DM Mono',monospace;--sans:'Manrope',sans-serif;--max:1160px}
+    :root{--bg:#080914;--panel:#111426;--panel2:#171b30;--line:rgba(164,169,255,.16);--text:#f4f5ff;--muted:#a2a7bf;--purple:#9285ff;--cyan:#58e1e8;--pink:#ff6d9b;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--max:1160px}
     *{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth;scroll-padding-top:88px}
     body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
@@ -72,8 +76,10 @@
     .project:hover{border-color:rgba(88,225,232,.5);box-shadow:0 20px 50px rgba(0,0,0,.25)}
     .project-cover{height:220px;position:relative;overflow:hidden;background:linear-gradient(135deg,#232344,#111827);cursor:zoom-in}
     .project-cover img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.project:hover .project-cover img{transform:scale(1.07)}
-    .project-cover .fallback{height:100%;display:grid;place-items:center;text-align:center;color:#9ca5c3;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em}
+    .project-cover .fallback{height:100%;display:grid;place-items:center;text-align:center;color:#9ca5c3;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 50%,rgba(88,225,232,.12),transparent 55%),linear-gradient(135deg,#191a3a,#101827)}
+    .project-cover .fallback:before{content:"";position:absolute;inset:20% 27%;z-index:-1;border:1px solid rgba(88,225,232,.22);background:repeating-linear-gradient(90deg,transparent 0 23px,rgba(146,133,255,.11) 24px,transparent 25px),repeating-linear-gradient(0deg,transparent 0 23px,rgba(146,133,255,.11) 24px,transparent 25px);transform:rotate(-7deg)}
     .fallback i{display:block;font-size:2rem;color:var(--purple);margin-bottom:12px}
+    .fallback>div{position:relative;z-index:1}
     .project-body{padding:22px}.project-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
     .project-top h3{font-size:1.12rem}.project-year{font-family:var(--mono);font-size:.65rem;color:var(--cyan)}
     .project-body p{color:var(--muted);font-size:.84rem;min-height:75px}
@@ -93,7 +99,63 @@
     .backtop.show{opacity:1;pointer-events:auto;transform:translateY(0)}
     .lightbox{position:fixed;inset:0;background:rgba(3,4,12,.92);backdrop-filter:blur(12px);z-index:100;display:none;align-items:center;justify-content:center;padding:25px}
     .lightbox.open{display:flex}.lightbox img{max-width:min(100%,1000px);max-height:85vh;object-fit:contain;border-radius:8px;box-shadow:0 20px 70px #000}
+    .lightbox .fallback{width:min(90vw,1000px);height:min(56vw,560px);min-height:220px;border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 70px #000}
     .lightbox button{position:absolute;top:22px;right:25px;border:1px solid var(--line);background:#171b30;color:white;width:44px;height:44px;border-radius:50%;font-size:1.2rem;cursor:pointer}
+    body:not(.motion-ready) .reveal{opacity:1;transform:none}
+    :focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+    .hero .role{font-size:clamp(1.05rem,2vw,1.35rem)}
+    .role-separator{color:var(--purple);padding:0 .25em}
+    .typed{display:inline-block;min-width:12ch}
+    .menu{cursor:pointer;padding:8px}
+    .project-cover{cursor:zoom-in}
+    .project-art{width:100%;height:100%;display:block;background:linear-gradient(135deg,#151b35,#101525)}
+    .project-art .art-grid{stroke:rgba(181,192,255,.14);stroke-width:1}
+    .project-art .art-glow{filter:drop-shadow(0 0 12px rgba(88,225,232,.4))}
+    .project-art .art-label{font:12px var(--mono);letter-spacing:2px;fill:#9ea9c9}
+    .project-art .art-title{font:600 19px var(--sans);fill:#f4f5ff}
+    .project-art .art-line{fill:none;stroke:#58e1e8;stroke-width:2}
+    .project-art .art-node{fill:#9285ff;stroke:#d9d4ff;stroke-width:1.5}
+    .project-art .art-panel{fill:#161d33;stroke:rgba(130,152,221,.4)}
+    .project-actions button,.detail-open{font:inherit}
+    .detail-open{display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:var(--cyan);cursor:pointer;font-size:.78rem}
+    .detail-open:hover{text-decoration:underline}
+    .timeline-card{transition:border-color .25s,transform .25s}
+    .timeline-card:hover{border-color:rgba(88,225,232,.55);transform:translateX(4px)}
+    .timeline-card summary{cursor:pointer;list-style:none}
+    .timeline-card summary::-webkit-details-marker{display:none}
+    .timeline-card summary:after{content:"+";float:right;color:var(--cyan);font-family:var(--mono)}
+    .timeline-card[open] summary:after{content:"−"}
+    .timeline-card .timeline-detail{padding-top:10px}
+    .lab-panel{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:clamp(24px,5vw,48px);background:radial-gradient(ellipse at 82% 25%,rgba(88,225,232,.12),transparent 40%),linear-gradient(140deg,rgba(24,28,50,.92),rgba(12,15,28,.9))}
+    .lab-panel h3{font-size:clamp(1.5rem,3vw,2.2rem);letter-spacing:-.05em;margin:10px 0}
+    .lab-panel p{color:var(--muted);max-width:560px}
+    .lab-visual{min-height:190px;display:grid;place-items:center;position:relative;border:1px solid var(--line);border-radius:10px;background:rgba(8,9,20,.4);overflow:hidden}
+    .lab-visual:before,.lab-visual:after{content:"";position:absolute;border:1px solid rgba(88,225,232,.28);border-radius:50%;width:180px;height:180px;animation:orbit 18s linear infinite}
+    .lab-visual:after{width:130px;height:130px;border-color:rgba(146,133,255,.4);animation-direction:reverse;animation-duration:12s}
+    .lab-chip{z-index:1;color:var(--cyan);font:500 .72rem var(--mono);letter-spacing:.16em;text-align:center}
+    .lab-chip i{display:block;font-size:2rem;margin-bottom:12px}
+    @keyframes orbit{to{transform:rotate(360deg)}}
+    .contact-section .contact-panel{position:relative;overflow:hidden}
+    .contact-section .contact-list{max-width:440px;margin:28px auto 0;text-align:left}
+    .detail-dialog{width:min(680px,92vw);max-height:88vh;overflow:auto;margin:auto;padding:0;border:1px solid var(--line);border-radius:14px;background:#101426;color:var(--text);box-shadow:0 24px 90px rgba(0,0,0,.65)}
+    .detail-dialog::backdrop{background:rgba(3,4,12,.82);backdrop-filter:blur(8px)}
+    .detail-dialog-inner{padding:clamp(22px,5vw,38px)}
+    .detail-dialog h2{font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.05em;margin:5px 0 12px}
+    .detail-dialog h3{font-size:.9rem;margin:20px 0 5px}
+    .detail-dialog p{color:var(--muted);font-size:.9rem}
+    .dialog-close{float:right;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:#171b30;color:white;cursor:pointer}
+    .dialog-note{padding:13px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.025);margin-top:16px}
+    .backtop{font-size:1rem}
+    i[class^="fa-"],i[class*=" fa-"]{display:inline-flex;align-items:center;justify-content:center;font-style:normal;line-height:1}
+    .fa-bars:before{content:"☰"}.fa-arrow-right:before{content:"→"}.fa-file-arrow-down:before{content:"↓"}
+    .fa-envelope:before{content:"✉"}.fa-location-dot:before{content:"⌖"}.fa-phone:before{content:"☎"}
+    .fa-github:before{content:"GH";font-size:.62em;font-weight:800}.fa-linkedin:before{content:"in";font-size:.78em;font-weight:800}
+    .fa-microchip:before{content:"▦"}.fa-screwdriver-wrench:before{content:"⚒"}.fa-diagram-project:before{content:"⌘"}
+    .fa-tower-broadcast:before{content:"⌁"}.fa-robot:before{content:"◉"}.fa-bolt:before{content:"ϟ"}
+    .fa-gears:before{content:"⚙"}.fa-arrow-up-right-from-square:before{content:"↗"}
+    .fa-xmark:before{content:"×"}.fa-arrow-up:before{content:"↑"}
+    @media(max-width:680px){.lab-panel{grid-template-columns:1fr}.lab-visual{min-height:150px}.timeline-card:hover{transform:none}}
+    @media(prefers-reduced-motion:reduce){.lab-visual:before,.lab-visual:after{animation:none}}
     @media(max-width:900px){.hero-grid{gap:35px}.projects{grid-template-columns:repeat(2,1fr)}.skills{grid-template-columns:repeat(2,1fr)}.navlinks{gap:16px}}
     @media(max-width:680px){
       nav{height:68px}.menu{display:block}.nav-cta{display:none}
@@ -111,10 +173,10 @@
   <header class="topbar"><div class="container"><nav>
     <a class="brand" href="#home">SD<span>.</span></a>
     <ul class="navlinks" id="navlinks">
-      <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#journey">Journey</a></li><li><a href="#contact">Contact</a></li>
+      <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#journey">Journey</a></li><li><a href="#lab">Tech Lab</a></li><li><a href="#contact">Contact</a></li>
     </ul>
     <a class="nav-cta" href="mailto:surjadatta@outlook.com">LET'S TALK ↗</a>
-    <button class="menu" id="menu" aria-label="Toggle menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    <button class="menu" id="menu" aria-label="Open navigation menu" aria-controls="navlinks" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
   </nav></div></header>
 
   <main>
@@ -123,20 +185,21 @@
         <div class="availability mono"><span class="pulse"></span> OPEN TO IDEAS & OPPORTUNITIES</div>
         <div class="mono">HELLO, WORLD — I'M</div>
         <h1>Surja<br><span class="gradient">Datta.</span></h1>
-        <div class="role">Electrical Engineer <span class="typed" id="typed"></span></div>
+        <div class="role">Electrical Engineer<span class="role-separator">|</span>Electronics Builder<br><span class="typed" id="typed">circuits, prototypes & connected ideas</span></div>
         <p class="hero-copy">I turn curiosity into circuits, ideas into prototypes, and technical challenges into practical solutions. Exploring the intersection of electronics, automation and connected technology.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="#projects">Explore my work <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="btn btn-primary" href="#projects">Explore Projects <i class="fa-solid fa-arrow-right"></i></a>
           <a class="btn btn-ghost" href="Surja-Datta-CV.pdf" download><i class="fa-solid fa-file-arrow-down"></i> Download CV</a>
+          <a class="btn btn-ghost" href="#contact"><i class="fa-regular fa-envelope"></i> Contact Me</a>
         </div>
         <div class="hero-meta">
-          <div class="meta-item"><strong>03+</strong><span>Featured projects</span></div>
+          <div class="meta-item"><strong>03</strong><span>Featured projects</span></div>
           <div class="meta-item"><strong>2022–26</strong><span>Diploma journey</span></div>
           <div class="meta-item"><strong>Build / Learn</strong><span>My mindset</span></div>
         </div>
       </div>
       <div class="portrait-wrap reveal">
-        <img class="portrait" src="assets/profile.jpg" alt="Surja Datta portrait" onerror="this.style.opacity='.18';this.alt='Add your portrait at assets/profile.jpg'">
+        <img class="portrait" src="assets/profile.jpg" alt="Portrait of Surja Datta" fetchpriority="high" decoding="async" onerror="this.style.opacity='.18';this.alt='Add your portrait at assets/profile.jpg'">
         <div class="portrait-tag"> <i class="fa-solid fa-location-dot"></i> DHAKA, BANGLADESH</div>
       </div>
     </div><div class="scroll-cue">SCROLL TO EXPLORE</div></section>
@@ -145,8 +208,8 @@
       <div class="section-head reveal"><div><div class="mono">01 / THE PERSON</div><h2>Curious by nature.<br>Engineer by practice.</h2></div><p>I enjoy understanding how things work, finding what went wrong, and creating something useful from an idea.</p></div>
       <div class="about-grid">
         <article class="glass reveal"><div class="mono">A SHORT INTRODUCTION</div><h3>Building with purpose.</h3>
-          <p>I'm an Electrical Technology graduate with hands-on interests in electronics, microcontrollers, repair and circuit troubleshooting.</p>
-          <p>From small prototypes to connected devices, I believe engineering should solve real problems and make everyday life better. I'm continuously learning and exploring ideas for practical products.</p>
+          <p>I'm an Electrical Engineer with a hands-on interest in electronics, circuit design, troubleshooting and practical problem-solving.</p>
+          <p>From small prototypes to connected devices, I explore microcontrollers, automation and repair work with a focus on understanding how systems behave and how they can work better.</p>
         </article>
         <article class="glass reveal"><div class="mono">GET IN TOUCH</div><h3>Contact details</h3>
           <div class="contact-list">
@@ -164,11 +227,12 @@
       <div class="section-head reveal"><div><div class="mono">02 / TOOLKIT</div><h2>Things I work with.</h2></div><p>A practical mix of electronics, repair and development skills — always growing through projects and experimentation.</p></div>
       <div class="skills">
         <article class="skill reveal"><i class="fa-solid fa-microchip"></i><h3>Microcontrollers</h3><p>Arduino, ESP32 and hands-on controller projects.</p></article>
-        <article class="skill reveal"><i class="fa-solid fa-screwdriver-wrench"></i><h3>Repair & Troubleshooting</h3><p>Mobile devices, home appliances, diagnostics and soldering.</p></article>
+        <article class="skill reveal"><i class="fa-solid fa-screwdriver-wrench"></i><h3>Mobile Repair & Soldering</h3><p>Device repair, component-level troubleshooting and soldering.</p></article>
         <article class="skill reveal"><i class="fa-solid fa-diagram-project"></i><h3>Circuit Design</h3><p>Electronic circuits, testing, prototyping and fault finding.</p></article>
-        <article class="skill reveal"><i class="fa-solid fa-tower-broadcast"></i><h3>IoT Development</h3><p>Connected monitoring, alerts, control and automation.</p></article>
+        <article class="skill reveal"><i class="fa-solid fa-tower-broadcast"></i><h3>IoT & Automation</h3><p>Connected systems, monitoring and practical automation.</p></article>
         <article class="skill reveal"><i class="fa-solid fa-robot"></i><h3>Robotics</h3><p>Building and programming practical robotic systems.</p></article>
         <article class="skill reveal"><i class="fa-solid fa-bolt"></i><h3>Electrical Systems</h3><p>Electrical fundamentals, installation and house wiring.</p></article>
+        <article class="skill reveal"><i class="fa-solid fa-gears"></i><h3>PLC Programming</h3><p>Programmable logic controllers and industrial control fundamentals.</p></article>
       </div>
     </div></section>
 
@@ -177,9 +241,312 @@
       <div class="projects">
         <article class="project reveal">
           <div class="project-cover" data-image="assets/projects/nrf-box.jpg" role="button" tabindex="0" aria-label="View nRF Box photo">
-            <img src="assets/projects/nrf-box.jpg" alt="nRF Box prototype" onerror="this.outerHTML='<div class=&quot;fallback&quot;><div><i class=&quot;fa-solid fa-microchip&quot;></i>UPLOAD / nrf-box.jpg</div></div>'">
+            <img src="assets/projects/nrf-box.jpg" alt="nRF Box prototype" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=&quot;fallback&quot;><div><i class=&quot;fa-solid fa-microchip&quot;></i>nRF BOX / IMAGE NOT PROVIDED</div></div>'">
           </div>
           <div class="project-body"><div class="project-top"><h3>nRF Box</h3><span class="project-year">JUN 2025</span></div>
             <p>A compact ESP32-based wireless experimentation tool using nRF24L01 modules to explore wireless communication and embedded development.</p>
             <div class="tags"><span>ESP32</span><span>nRF24L01</span><span>WIRELESS</span></div>
-            <div class="project-actions"><a href="https://github.com/surjadatta" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i
+            <div class="project-actions">
+              <button class="detail-open" type="button" data-dialog="details-nrf"><i class="fa-solid fa-arrow-up-right-from-square"></i> Project details</button>
+              <a href="https://github.com/surjadatta" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub profile</a>
+            </div>
+          </div>
+        </article>
+        <article class="project reveal">
+          <div class="project-cover" role="button" tabindex="0" aria-label="View Smart LPG Detector illustration">
+            <svg class="project-art" viewBox="0 0 640 360" role="img" aria-labelledby="lpg-art-title">
+              <title id="lpg-art-title">Abstract circuit illustration for Smart LPG Detector</title>
+              <defs><linearGradient id="lpg-bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#191a3a"/><stop offset="1" stop-color="#101c2a"/></linearGradient></defs>
+              <rect width="640" height="360" fill="url(#lpg-bg)"/>
+              <g class="art-grid"><path d="M0 60H640M0 120H640M0 180H640M0 240H640M0 300H640M80 0V360M160 0V360M240 0V360M320 0V360M400 0V360M480 0V360M560 0V360"/></g>
+              <path class="art-line" d="M150 182h90m160 0h90M320 95v52m0 76v42"/>
+              <rect class="art-panel" x="250" y="146" width="140" height="72" rx="8"/>
+              <circle class="art-node art-glow" cx="320" cy="182" r="13"/>
+              <circle class="art-node" cx="150" cy="182" r="7"/><circle class="art-node" cx="490" cy="182" r="7"/>
+              <circle class="art-node" cx="320" cy="95" r="7"/><circle class="art-node" cx="320" cy="265" r="7"/>
+              <text class="art-title" x="320" y="177" text-anchor="middle">LPG / DETECT</text>
+              <text class="art-label" x="320" y="199" text-anchor="middle">SENSOR CIRCUIT CONCEPT</text>
+              <text class="art-label" x="54" y="326">PROJECT STUDY  /  2023</text>
+            </svg>
+          </div>
+          <div class="project-body"><div class="project-top"><h3>Smart LPG Detector</h3><span class="project-year">FEB 2023</span></div>
+            <p>An electronics project centered on LPG detection. Component and implementation details were not included in the supplied project notes.</p>
+            <div class="tags"><span>LPG DETECTION</span><span>PROJECT STUDY</span></div>
+            <div class="project-actions"><button class="detail-open" type="button" data-dialog="details-lpg"><i class="fa-solid fa-arrow-up-right-from-square"></i> Project details</button></div>
+          </div>
+        </article>
+        <article class="project reveal">
+          <div class="project-cover" role="button" tabindex="0" aria-label="View Save Drive GPS illustration">
+            <svg class="project-art" viewBox="0 0 640 360" role="img" aria-labelledby="gps-art-title">
+              <title id="gps-art-title">Abstract GPS route illustration for Save Drive GPS</title>
+              <defs><linearGradient id="gps-bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#101c30"/><stop offset="1" stop-color="#201838"/></linearGradient></defs>
+              <rect width="640" height="360" fill="url(#gps-bg)"/>
+              <g class="art-grid"><path d="M0 60H640M0 120H640M0 180H640M0 240H640M0 300H640M80 0V360M160 0V360M240 0V360M320 0V360M400 0V360M480 0V360M560 0V360"/></g>
+              <path d="M115 255c65-12 73-98 144-84s76 94 139 45 64-92 133-99" fill="none" stroke="#9285ff" stroke-width="4" stroke-dasharray="8 10"/>
+              <circle class="art-node art-glow" cx="115" cy="255" r="10"/><circle class="art-node" cx="531" cy="117" r="10"/>
+              <path class="art-line" d="M320 73v37m-15-18h30"/>
+              <rect class="art-panel" x="265" y="132" width="110" height="62" rx="7"/>
+              <text class="art-title" x="320" y="160" text-anchor="middle">GPS</text>
+              <text class="art-label" x="320" y="181" text-anchor="middle">ROUTE / PROJECT</text>
+              <text class="art-label" x="54" y="326">POSITIONING STUDY  /  2024</text>
+            </svg>
+          </div>
+          <div class="project-body"><div class="project-top"><h3>Save Drive GPS</h3><span class="project-year">MAR 2024</span></div>
+            <p>A GPS-themed project entry. The supplied project information does not specify its use case, components or implementation.</p>
+            <div class="tags"><span>GPS</span><span>PROJECT STUDY</span></div>
+            <div class="project-actions"><button class="detail-open" type="button" data-dialog="details-gps"><i class="fa-solid fa-arrow-up-right-from-square"></i> Project details</button></div>
+          </div>
+        </article>
+      </div>
+    </div></section>
+
+    <section class="content-section" id="journey"><div class="container">
+      <div class="section-head reveal"><div><div class="mono">04 / EXPERIENCE & EDUCATION</div><h2>Learning by doing.</h2></div><p>A practical engineering journey grounded in service experience and electrical technology.</p></div>
+      <div class="timeline">
+        <div class="timeline-item reveal"><details class="timeline-card">
+          <summary><span class="date">SERVICE EXPERIENCE</span><h3>HONOR Service Center</h3><p>Engineer / Service Experience</p></summary>
+          <p class="timeline-detail">Engineer and service experience at HONOR Service Center.</p>
+        </details></div>
+        <div class="timeline-item reveal"><details class="timeline-card">
+          <summary><span class="date">2022 — 2026</span><h3>Daffodil Polytechnic Institute</h3><p>Diploma in Electrical Technology</p></summary>
+          <p class="timeline-detail">Diploma in Electrical Technology, 2022–2026.</p>
+        </details></div>
+      </div>
+    </div></section>
+
+    <section class="content-section" id="lab"><div class="container">
+      <div class="section-head reveal"><div><div class="mono">05 / PERSONAL TECH LAB</div><h2>On the workbench.</h2></div><p>A space for experiments, prototypes, electronics builds and ideas in progress.</p></div>
+      <div class="lab-panel reveal">
+        <div><div class="mono">BENCH NOTES / OPEN ENDED</div><h3>Test. Learn. Build again.</h3>
+          <p>My lab is where circuit ideas meet real components: exploring electronics, microcontrollers, automation and practical problem-solving one experiment at a time.</p>
+          <div class="tags"><span>PROTOTYPES</span><span>CIRCUITS</span><span>IDEAS IN PROGRESS</span></div>
+        </div>
+        <div class="lab-visual" aria-hidden="true"><div class="lab-chip"><i class="fa-solid fa-microchip"></i>PERSONAL ENGINEERING LAB</div></div>
+      </div>
+    </div></section>
+
+    <section class="content-section contact-section" id="contact"><div class="container">
+      <div class="contact-panel reveal">
+        <div class="mono">06 / CONTACT</div><h2>Have an idea to build?</h2>
+        <p>For engineering conversations, project collaborations or a friendly hello, get in touch.</p>
+        <a class="btn btn-primary" href="mailto:surjadatta@outlook.com"><i class="fa-regular fa-envelope"></i> Contact Me</a>
+        <div class="contact-list">
+          <a href="mailto:surjadatta@outlook.com"><i class="fa-regular fa-envelope"></i> surjadatta@outlook.com</a>
+          <a href="https://github.com/surjadatta" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> github.com/surjadatta</a>
+          <a href="https://linkedin.com/in/surja-datta" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> linkedin.com/in/surja-datta</a>
+          <span><i class="fa-solid fa-location-dot"></i> Lalbagh, Dhaka, Bangladesh</span>
+        </div>
+      </div>
+    </div></section>
+  </main>
+
+  <footer><div class="container">SURJA DATTA <span aria-hidden="true">·</span> ELECTRICAL ENGINEER & ELECTRONICS BUILDER</div></footer>
+  <button class="backtop" id="backtop" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project image viewer">
+    <button type="button" id="lightbox-close" aria-label="Close image viewer"><i class="fa-solid fa-xmark"></i></button>
+    <img id="lightbox-image" src="" alt="">
+    <div id="lightbox-art"></div>
+  </div>
+
+  <dialog class="detail-dialog" id="details-nrf" aria-labelledby="details-nrf-title">
+    <div class="detail-dialog-inner"><button class="dialog-close" type="button" aria-label="Close project details"><i class="fa-solid fa-xmark"></i></button>
+      <div class="mono">PROJECT / JUN 2025</div><h2 id="details-nrf-title">nRF Box</h2>
+      <h3>Objective</h3><p>A compact wireless experimentation tool for exploring communication and embedded development.</p>
+      <h3>Technology</h3><p>ESP32 and nRF24L01 modules.</p>
+      <h3>Development notes</h3><p>The existing project description identifies this as an ESP32-based build using nRF24L01 modules.</p>
+      <h3>Features</h3><p>Wireless communication experimentation and embedded development.</p>
+      <p class="dialog-note">No project-specific source repository link was supplied. <a href="https://github.com/surjadatta" target="_blank" rel="noopener">Visit GitHub profile</a>.</p>
+    </div>
+  </dialog>
+  <dialog class="detail-dialog" id="details-lpg" aria-labelledby="details-lpg-title">
+    <div class="detail-dialog-inner"><button class="dialog-close" type="button" aria-label="Close project details"><i class="fa-solid fa-xmark"></i></button>
+      <div class="mono">PROJECT / FEB 2023</div><h2 id="details-lpg-title">Smart LPG Detector</h2>
+      <h3>Objective</h3><p>LPG detection, as identified by the project title.</p>
+      <h3>Technology & development</h3><p>Component choices and implementation details were not specified in the supplied project information.</p>
+      <h3>Features</h3><p>No confirmed feature list was provided.</p>
+    </div>
+  </dialog>
+  <dialog class="detail-dialog" id="details-gps" aria-labelledby="details-gps-title">
+    <div class="detail-dialog-inner"><button class="dialog-close" type="button" aria-label="Close project details"><i class="fa-solid fa-xmark"></i></button>
+      <div class="mono">PROJECT / MAR 2024</div><h2 id="details-gps-title">Save Drive GPS</h2>
+      <h3>Objective</h3><p>The supplied details identify GPS as a project theme but do not describe the intended use case.</p>
+      <h3>Technology & development</h3><p>Specific components and implementation details were not provided.</p>
+      <h3>Features</h3><p>No confirmed feature list was provided.</p>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const menu = document.getElementById('menu');
+      const navlinks = document.getElementById('navlinks');
+      const progress = document.getElementById('progress');
+      const backtop = document.getElementById('backtop');
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImage = document.getElementById('lightbox-image');
+      const lightboxArt = document.getElementById('lightbox-art');
+      let scrollPending = false;
+      let previousFocus = null;
+
+      const closeMenu = () => {
+        navlinks.classList.remove('open');
+        menu.setAttribute('aria-expanded', 'false');
+        menu.setAttribute('aria-label', 'Open navigation menu');
+      };
+
+      menu.addEventListener('click', () => {
+        const isOpen = menu.getAttribute('aria-expanded') === 'true';
+        menu.setAttribute('aria-expanded', String(!isOpen));
+        menu.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+        navlinks.classList.toggle('open', !isOpen);
+      });
+      navlinks.addEventListener('click', event => {
+        if (event.target.closest('a')) closeMenu();
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') closeMenu();
+      });
+
+      const updateScrollUI = () => {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = `${scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0}%`;
+        backtop.classList.toggle('show', window.scrollY > 500);
+        scrollPending = false;
+      };
+      window.addEventListener('scroll', () => {
+        if (!scrollPending) {
+          window.requestAnimationFrame(updateScrollUI);
+          scrollPending = true;
+        }
+      }, { passive: true });
+      window.addEventListener('resize', updateScrollUI);
+      updateScrollUI();
+      backtop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' }));
+
+      const revealItems = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !reducedMotion) {
+        document.body.classList.add('motion-ready');
+        const revealObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealItems.forEach(item => revealObserver.observe(item));
+      } else {
+        revealItems.forEach(item => item.classList.add('visible'));
+      }
+
+      const typed = document.getElementById('typed');
+      const interests = ['circuit design', 'electronics repair', 'embedded systems', 'practical automation'];
+      if (!reducedMotion) {
+        let wordIndex = 0;
+        window.setInterval(() => {
+          wordIndex = (wordIndex + 1) % interests.length;
+          typed.textContent = interests[wordIndex];
+        }, 2400);
+      }
+
+      document.querySelectorAll('[data-dialog]').forEach(button => {
+        button.addEventListener('click', () => {
+          const dialog = document.getElementById(button.dataset.dialog);
+          if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
+        });
+      });
+      document.querySelectorAll('.detail-dialog').forEach(dialog => {
+        dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', event => {
+          if (event.target === dialog) dialog.close();
+        });
+      });
+
+      const closeLightbox = () => {
+        lightbox.classList.remove('open');
+        lightboxImage.removeAttribute('src');
+        lightboxArt.replaceChildren();
+        document.body.style.overflow = '';
+        if (previousFocus) previousFocus.focus();
+      };
+      document.querySelectorAll('.project-cover').forEach(cover => {
+        const openImage = () => {
+          const image = cover.querySelector('img');
+          const art = cover.querySelector('svg.project-art');
+          const fallback = cover.querySelector('.fallback');
+          if (image && !image.naturalWidth) return;
+          if (!image && !art && !fallback) return;
+          previousFocus = cover;
+          if (image) {
+            lightboxImage.src = image.currentSrc || image.src;
+            lightboxImage.alt = image.alt;
+            lightboxArt.replaceChildren();
+          } else if (art) {
+            lightboxImage.removeAttribute('src');
+            lightboxArt.replaceChildren(art.cloneNode(true));
+          } else {
+            lightboxImage.removeAttribute('src');
+            lightboxArt.replaceChildren(fallback.cloneNode(true));
+          }
+          lightbox.classList.add('open');
+          document.body.style.overflow = 'hidden';
+          document.getElementById('lightbox-close').focus();
+        };
+        cover.addEventListener('click', openImage);
+        cover.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openImage();
+          }
+        });
+      });
+      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', event => {
+        if (event.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+      });
+
+      const canvas = document.getElementById('particles');
+      const context = canvas.getContext('2d');
+      if (context && !reducedMotion) {
+        let particles = [];
+        let frame = 0;
+        const resizeCanvas = () => {
+          const scale = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = window.innerWidth * scale;
+          canvas.height = window.innerHeight * scale;
+          context.setTransform(scale, 0, 0, scale, 0, 0);
+          particles = Array.from({ length: Math.min(42, Math.floor(window.innerWidth / 32)) }, () => ({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            radius: Math.random() * 1.4 + .4,
+            speed: Math.random() * .18 + .04
+          }));
+        };
+        const drawParticles = () => {
+          context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          particles.forEach(particle => {
+            particle.y -= particle.speed;
+            if (particle.y < -2) particle.y = window.innerHeight + 2;
+            context.beginPath();
+            context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+            context.fillStyle = 'rgba(125, 196, 235, .42)';
+            context.fill();
+          });
+          if (document.visibilityState === 'visible') frame = window.requestAnimationFrame(drawParticles);
+        };
+        resizeCanvas();
+        drawParticles();
+        window.addEventListener('resize', resizeCanvas, { passive: true });
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden') window.cancelAnimationFrame(frame);
+          else if (!reducedMotion) drawParticles();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
